@@ -7,6 +7,7 @@ import { ExpenseFormData } from "../types";
 import { EXPENSE_CATEGORIES } from "../constants/categories";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { formatDate } from "../utils/expenseUtils";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -80,14 +81,15 @@ export function ExpenseForm({
       />
 
       <TextField
-        label="Date"
-        type="date"
-        value={formData.date}
-        onChange={(e) => handleChange("date", e.target.value)}
-        error={errors.date}
-        fullWidth
-        required
-      />
+  label="Date"
+  type="date"
+  value={formData.date}
+  onChange={(e) => handleChange("date", e.target.value)}
+  error={errors.date}
+  max={formatDate(new Date())}
+  fullWidth
+  required
+/>
 
       <div style={buttonGroupStyle}>
         <Button

@@ -65,3 +65,5 @@ yarn-error.log*
 
 # RSpec
 /backend/.rspec_status
+# Bundled gems (installed locally via bundle config path)
+/backend/vendor/bundle

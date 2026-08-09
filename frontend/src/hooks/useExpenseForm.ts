@@ -31,52 +31,54 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
   };
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<ExpenseFormData> = {};
+  const newErrors: Partial<ExpenseFormData> = {};
 
-    if (!formData.amount || Number(formData.amount) <= 0) {
-      newErrors.amount = "Amount must be greater than 0";
-    }
+  if (!formData.amount || Number(formData.amount) <= 0) {
+    newErrors.amount = "Amount must be greater than 0";
+  }
 
-    if (!formData.description.trim()) {
-      newErrors.description = "Description is required";
-    }
+  if (!formData.description.trim()) {
+    newErrors.description = "Description is required";
+  }
 
-    if (!formData.category) {
-      newErrors.category = "Category is required";
-    }
+  if (!formData.category) {
+    newErrors.category = "Category is required";
+  }
 
-    if (!formData.date) {
-      newErrors.date = "Date is required";
-    }
+  if (!formData.date) {
+    newErrors.date = "Date is required";
+  } else if (formData.date > formatDate(new Date())) {
+    newErrors.date = "Date cannot be in the future";
+  }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
+  if (!validateForm()) {
+    return;
+  }
 
-    setIsSubmitting(true);
-    try {
-      await onSubmit(formData);
-      // Reset form on success
-      setFormData({
-        amount: "",
-        description: "",
-        category: "",
-        date: formatDate(new Date()),
-      });
-      setErrors({});
-    } catch (error) {
-      console.error("Form submission error:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  setIsSubmitting(true);
+  try {
+    await onSubmit(formData);
+    // Reset form on success
+    setFormData({
+      amount: "",
+      description: "",
+      category: "",
+      date: formatDate(new Date()),
+    });
+    setErrors({});
+  } catch (error) {
+    console.error("Form submission error:", error);
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   const resetForm = () => {
     setFormData({
