@@ -5,8 +5,8 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install
+# Install dependencies (remove lockfile to force fresh platform-correct resolution)
+RUN rm -f package-lock.json && npm install
 
 # Copy the rest of the application
 COPY . .
